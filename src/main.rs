@@ -17,6 +17,7 @@ use crate::prompt::prompt::{Cprompt, Sprompt};
 use crate::runserver::{/*exitsd*/ isrun, whatport, win_run, win_runserver};
 pub use crate::config::prompt_config::{backup_prompt,clean_backup,init_config,read_prompt,writr_prompt,};
 pub use crate::runserver::Childandport;
+use crate::ui::uiroute::uiroute;
 
 
 
@@ -74,11 +75,9 @@ async fn main() {
         //.route("/exit", get(exitsd))
         .with_state(sd);
 
-    let assetsapi:Router = axum::Router::new()
-        .route("/index.js", get(indexjs))
-        .route("/index.css", get(indexcss));
-
-
+    let assetsapi:Router = uiroute().await
+    
+    ;
     let server:Router<()> = axum::Router::new()
         .route("/", get(index))
         .nest("/assetsapi", assetsapi)
