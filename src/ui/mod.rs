@@ -1,3 +1,4 @@
 pub mod mainui;
-pub use mainui::{index,indexcss,indexjs};
+pub use mainui::*;
 pub mod uiroute;
+pub use uiroute::*;
