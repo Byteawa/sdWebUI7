@@ -1,5 +1,7 @@
 
-use crate::sd::s_tpye::{Sd,Runlist};
+use crate::sd::s_tpye::{Runlist};
+use crate::sd::sd::Sd;
+
 use std::io;
 use tokio::{process::Command};
 use std::time::Duration;
@@ -7,7 +9,7 @@ use std::time::Duration;
 
 
 
-pub async fn run(sd: &mut Option<Sd>, Runlist: Runlist) -> Result<Sd,io::Error>{
+pub async fn run(sd: &mut Sd, Runlist: Runlist) -> Result<Sd,io::Error>{
     let mut b:Vec<String> = vec!["".to_string(),Runlist.dit,"".to_string(),Runlist.clip,"".to_string(),Runlist.vae,"--listen-ip".to_string(), "127.0.0.1".to_string()];
     for i in &Runlist.lora{
         b.push("".to_string());

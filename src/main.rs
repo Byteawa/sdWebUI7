@@ -18,6 +18,9 @@ use axum::routing::{Router,get};
 async fn main(){
     let a = tokio::net::TcpListener::bind("127.0.0.1:0").await.expect("what");
     println!("port {}",a.local_addr().expect("what"));
+
+
+    
     let _ = webbrowser::open(&format!("http:{}",a.local_addr().expect("what")));
 
 
