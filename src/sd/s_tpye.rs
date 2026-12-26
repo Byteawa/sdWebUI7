@@ -16,7 +16,7 @@ pub struct Res{
 
 
 
-#[derive(Debug,Clone,serde::Deserialize,serde::Serialize)]
+#[derive(Debug,Clone,Deserialize,Serialize)]
 pub struct Runlist{
     pub dit:String,
     pub clip:String,

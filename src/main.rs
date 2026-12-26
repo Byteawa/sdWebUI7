@@ -8,6 +8,7 @@ use webbrowser;
 mod sd;
 mod ui;
 pub use crate::ui::*;
+mod prompt;
 
 use axum::routing::{Router,get};
 
